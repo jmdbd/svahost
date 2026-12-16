@@ -2560,7 +2560,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          pkgs=(res/rustdesk-${{ env.VERSION }}*.zst)
+          pkgs=(res/svahost-${{ env.VERSION }}*.zst)
           if [ "${#pkgs[@]}" -eq 0 ]; then
             echo "::error::no archlinux package was built"
             exit 1
@@ -2827,14 +2827,14 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          debs=(rustdesk-*-riscv64.deb)
+          debs=(svahost-*-riscv64.deb)
           [ "${#debs[@]}" -eq 1 ] || { echo "::error::expected one riscv64 deb, found: ${debs[*]-none}"; exit 1; }
           deb="${debs[0]}"
           echo "DEB=$deb" >> "$GITHUB_ENV"
           [ "$(dpkg-deb -f "$deb" Architecture)" = riscv64 ]
           rm -rf /tmp/deb && dpkg-deb -R "$deb" /tmp/deb
           for f in svahost lib/libsvahost.so lib/libflutter_linux_gtk.so lib/libapp.so; do
-            [ -f "/tmp/deb/usr/share/rustdesk/$f" ] || { echo "::error::$deb has no $f"; exit 1; }
+            [ -f "/tmp/deb/usr/share/svahost/$f" ] || { echo "::error::$deb has no $f"; exit 1; }
           done
           # Every ELF in the package, Flutter engine and plugins included, must be riscv64.
           # Tab-separated so the test sees file's description, never the path.
