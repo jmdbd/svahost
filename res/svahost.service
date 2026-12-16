@@ -1,5 +1,5 @@
 [Unit]
-Description=Svahost
+Description=RustDesk
 Requires=network.target
 After=systemd-user-sessions.service
 
@@ -11,7 +11,7 @@ ExecStop=pkill -f "svahost --"
 # below two lines do not work, have to use above one line
 #ExecStop=pkill -f "svahost --tray"
 #ExecStop=pkill -f "svahost --server"
-PIDFile=/run/svahost.pid
+PIDFile=/run/rustdesk.pid
 KillMode=mixed
 TimeoutStopSec=30
 User=root

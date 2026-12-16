@@ -59,6 +59,9 @@ class PlatformFFI {
   final _toAndroidChannel = const MethodChannel('mChannel');
 
   SecuredeskImpl get ffiBind => _ffiBind;
+  @visibleForTesting
+  void setBindingForTesting(SecuredeskImpl binding) => _ffiBind = binding;
+
   F3? _session_get_rgba;
 
   static get localeName => Platform.localeName;
